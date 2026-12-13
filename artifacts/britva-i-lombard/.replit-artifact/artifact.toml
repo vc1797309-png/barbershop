@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/britva-i-lombard/"
+title = "Бритва и Ломбард"
+description = "Премиальный барбершоп в Омске с представлением услуг, мастеров и работ в брутальной тёплой атмосфере; на первом этапе сайт включает главную страницу и навигационные заглушки."
+version = "1.0.0"
+id = "artifacts/britva-i-lombard"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/britva-i-lombard/" ]
+localPort = 21100
+
+[services.development]
+run = "pnpm --filter @workspace/britva-i-lombard run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/britva-i-lombard", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/britva-i-lombard/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21100"
+BASE_PATH = "/britva-i-lombard/"

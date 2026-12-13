@@ -17,7 +17,7 @@ export default function Home() {
             <div className="flex items-center gap-2 text-xs font-medium text-white/60"><span className="h-2 w-2 rounded-full bg-[#b4f83a]" /> Омск · для тех, кто едет дальше</div>
             <div className="max-w-[600px] py-12">
               <p className="eyebrow animate-enter">Компоненты. Мастерская. Свой темп.</p>
-              <h1 className="display-heading animate-enter delay-1 mt-5 text-[clamp(3.5rem,9vw,7.8rem)] text-white">Движение<br /><span className="text-[#b4f83a]">начинается</span><br />с деталей.</h1>
+              <h1 className="home-hero-title display-heading animate-enter delay-1 mt-5 text-white">Движение<br /><span className="text-[#b4f83a]">начинается</span><br />с деталей.</h1>
               <p className="animate-enter delay-2 mt-6 max-w-[420px] text-sm leading-6 text-white/70 sm:text-base">Подбор компонентов и внимательный сервис для поездок по городу, набережной и дальше за горизонт.</p>
               <div className="animate-enter delay-3 mt-8 flex flex-wrap gap-3">
                 <Link to="/catalog" className="button-primary" data-testid="link-home-catalog">Каталог <ArrowRight size={17} /></Link>
@@ -35,7 +35,7 @@ export default function Home() {
 
       <section id="categories" className="page-wrap scroll-mt-28 pt-20 sm:pt-28">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div><p className="eyebrow">Выберите направление</p><h2 className="display-heading mt-4 text-4xl sm:text-5xl">Соберите свой<br className="hidden sm:block" /> велосипед.</h2></div>
+          <div><p className="eyebrow">Выберите направление</p><h2 className="home-section-heading display-heading mt-4 text-4xl sm:text-5xl">Соберите свой<br className="hidden sm:block" /> велосипед.</h2></div>
           <Link to="/catalog" className="inline-flex items-center gap-2 pb-1 text-sm font-semibold text-[#b4f83a] hover:gap-3 transition-all">Открыть каталог <ArrowUpRight size={17} /></Link>
         </div>
         <div className="mt-9 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -61,7 +61,7 @@ export default function Home() {
           <div className="relative grid gap-10 lg:grid-cols-[1fr_.8fr] lg:items-end">
             <div>
               <p className="eyebrow">Не просто ремонт</p>
-              <h2 className="display-heading mt-4 max-w-[650px] text-4xl sm:text-6xl">Настраиваем<br />велосипед <span className="text-[#b4f83a]">под вас.</span></h2>
+              <h2 className="home-section-heading display-heading mt-4 max-w-[650px] text-4xl sm:text-6xl">Настраиваем<br />велосипед <span className="text-[#b4f83a]">под вас.</span></h2>
               <p className="mt-6 max-w-lg text-sm leading-7 text-[hsl(var(--muted-foreground))]">Мастерская — место, где можно спокойно разобраться в настройке, уходе и ощущениях от велосипеда. Без лишнего шума — с вниманием к мелочам.</p>
               <Link to="/service" className="button-primary mt-8" data-testid="link-service">О сервисе <ArrowRight size={17} /></Link>
             </div>
@@ -77,7 +77,7 @@ export default function Home() {
         <div className="grid gap-12 lg:grid-cols-[.75fr_1.25fr]">
           <div>
             <p className="eyebrow">Почему мы</p>
-            <h2 className="display-heading mt-4 text-4xl sm:text-5xl">Едем в<br />одну сторону.</h2>
+            <h2 className="home-section-heading display-heading mt-4 text-4xl sm:text-5xl">Едем в<br />одну сторону.</h2>
             <p className="mt-5 max-w-sm text-sm leading-6 text-[hsl(var(--muted-foreground))]">За хорошими поездками стоят не только километры. Важны детали, люди и уверенность в своём велосипеде.</p>
           </div>
           <div className="grid gap-0 sm:grid-cols-2">

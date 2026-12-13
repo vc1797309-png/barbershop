@@ -1,11 +1,12 @@
-# ВелоДвиж Омск
+# Омские сайты
 
-Каталог велосипедных запчастей и мастерская с локальным оформлением демо-заказов и записью на ремонт.
+Рабочая область содержит два самостоятельных сайта для локальных проектов: веломаркет «ВелоДвиж Омск» и барбершоп «Бритва и Ломбард».
 
 ## Run & Operate
 
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
 - `pnpm --filter @workspace/velodvizh-omsk run dev` — run the ВелоДвиж Омск web app
+- `pnpm --filter @workspace/britva-i-lombard run dev` — run the Бритва и Ломбард web app
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -15,6 +16,7 @@
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Web artifacts: React, Vite, Tailwind CSS
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
@@ -28,20 +30,24 @@
 - `artifacts/velodvizh-omsk/src/state/StoreContext.tsx` — cart, favorites, comparison, demo orders, and bookings.
 - `artifacts/velodvizh-omsk/src/components/` — shared layout, header, footer, product cards, and SEO metadata.
 - `artifacts/velodvizh-omsk/src/assets/` — local product, category, and hero images.
+- `artifacts/britva-i-lombard/src/` — the barbershop site's components, pages, local data, hooks, and context.
+- `artifacts/britva-i-lombard/src/assets/` — generated barbershop photography.
 
 ## Architecture decisions
 
 - The storefront uses local JavaScript data and browser `localStorage`; it does not call the separate API server.
 - Checkout and repair booking are demonstrations: they save local records and never process payments or submit data to a server.
 - Product and catalog structured data is added per route alongside page-specific title and description metadata.
+- The barbershop's first milestone is a marketing home page with route placeholders; booking, account, reviews, and admin behavior are deferred.
 
 ## Product
 
-Visitors can browse and compare bicycle components, save favorites, build a cart, review delivery estimates for Omsk districts, and submit a local demo order. They can also review repair services and save a local appointment request.
+- **ВелоДвиж Омск:** visitors can browse and compare bicycle components, save favorites, build a cart, review Omsk delivery estimates, and save demo orders or repair appointments locally.
+- **Бритва и Ломбард:** the first milestone presents the Omsk barbershop, its services, barbers, work, reviews, interior, and contact details; other routes are placeholders.
 
 ## User preferences
 
-- Keep the storefront self-contained: no external backend; use local data files and `localStorage`.
+- Keep both storefronts self-contained: no external backend; use local data files and `localStorage`.
 
 ## Gotchas
 
