@@ -38,12 +38,12 @@
 - The storefront uses local JavaScript data and browser `localStorage`; it does not call the separate API server.
 - Checkout and repair booking are demonstrations: they save local records and never process payments or submit data to a server.
 - Product and catalog structured data is added per route alongside page-specific title and description metadata.
-- The barbershop's first milestone is a marketing home page with route placeholders; booking, account, reviews, and admin behavior are deferred.
+- The barbershop stores bookings, reviews, profile details, service-price edits, blocked barber dates, and moderation settings in browser `localStorage`. Its booking and admin flows are demonstrations, not server-backed operations.
 
 ## Product
 
 - **ВелоДвиж Омск:** visitors can browse and compare bicycle components, save favorites, build a cart, review Omsk delivery estimates, and save demo orders or repair appointments locally.
-- **Бритва и Ломбард:** the first milestone presents the Omsk barbershop, its services, barbers, work, reviews, interior, and contact details; other routes are placeholders.
+- **Бритва и Ломбард:** the Omsk barbershop includes service and master pages, multi-step local booking with overlap checks, a guest account, reviews, offers, a filtered/lightbox gallery, contacts, and a mock admin panel. Its admin password is client-side only.
 
 ## User preferences
 

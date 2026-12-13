@@ -31,10 +31,10 @@ export const services = [
   { name: 'Уход за бородой', detail: 'Контур, длина и масло по делу.', duration: '40 мин', price: '1 600 ₽', image: serviceRitual },
 ];
 export const gallery = [
-  { image: galleryCut1, title: 'Чистый переход', tag: 'Стрижка' }, { image: galleryBeard1, title: 'Линия характера', tag: 'Борода' },
-  { image: galleryCut2, title: 'Классика с объёмом', tag: 'Стрижка' }, { image: galleryBeard2, title: 'Точность контура', tag: 'Борода' },
-  { image: galleryCut3, title: 'Фейд без компромиссов', tag: 'Стрижка' }, { image: galleryBeard3, title: 'Ритуал бритья', tag: 'Бритьё' },
-  { image: galleryCut4, title: 'Текстура и форма', tag: 'Стрижка' }, { image: galleryBeard4, title: 'Собранный силуэт', tag: 'Борода' },
+  { image: galleryCut1, title: 'Чистый переход', tag: 'Стрижка', barberSlug: 'ilya-morozov' }, { image: galleryBeard1, title: 'Линия характера', tag: 'Борода', barberSlug: 'viktor-baranov' },
+  { image: galleryCut2, title: 'Классика с объёмом', tag: 'Стрижка', barberSlug: 'maksim-volkov' }, { image: galleryBeard2, title: 'Точность контура', tag: 'Борода', barberSlug: 'lev-sokolov' },
+  { image: galleryCut3, title: 'Фейд без компромиссов', tag: 'Стрижка', barberSlug: 'maksim-volkov' }, { image: galleryBeard3, title: 'Ритуал бритья', tag: 'Бритьё', barberSlug: 'viktor-baranov' },
+  { image: galleryCut4, title: 'Текстура и форма', tag: 'Стрижка', barberSlug: 'lev-sokolov' }, { image: galleryBeard4, title: 'Собранный силуэт', tag: 'Борода', barberSlug: 'ilya-morozov' },
 ];
 export const reviews = [
   { name: 'Андрей К.', text: 'Не просто подстригли — услышали, что мне нужно. Форма держится отлично, вернусь.', date: '12 апреля 2025' },

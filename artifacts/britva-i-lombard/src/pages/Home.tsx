@@ -1,10 +1,31 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Clock3, MapPin, Phone, Scissors, ShieldCheck, Star, WalletCards } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Clock3, MapPin, Phone, Scissors, ShieldCheck, Star, WalletCards } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { barbers, contact, gallery, images, reviews, services } from '../data/content';
+import { contact, gallery, images } from '../data/content';
 import Photo from '../components/Photo';
 import SectionHeading from '../components/SectionHeading';
+import { assignAvailableBarber, availableBarbersForSlot, toDateKey } from '../data/availability';
+import { barberModels, bookingTimes, offerModels, seedReviews, serviceModels } from '../data/models';
+import { useLocalData } from '../hooks/useLocalData';
 
 export default function Home() {
+  const { bookings, reviews: localReviews, reviewVisibility, servicePrices, barberBlockedDates } = useLocalData();
+  const [reviewIndex, setReviewIndex] = useState(0);
+  const homepageReviews = useMemo(
+    () => [...localReviews, ...seedReviews].filter((review) => reviewVisibility[review.id] !== false),
+    [localReviews, reviewVisibility],
+  );
+  const today = toDateKey(new Date());
+  const todayTime = bookingTimes.find((time) =>
+    availableBarbersForSlot(today, time, 60, 'any', bookings, undefined, barberBlockedDates).length > 0,
+  );
+  const todayBarber = todayTime
+    ? assignAvailableBarber(today, todayTime, 60, 'any', bookings, undefined, barberBlockedDates)
+    : undefined;
+  const highlightedServices = ['mens-haircut', 'haircut-beard', 'royal-shave', 'beard-trim']
+    .map((id) => serviceModels.find((service) => service.id === id))
+    .filter((service) => service !== undefined);
+  const activeReview = homepageReviews.length ? homepageReviews[reviewIndex % homepageReviews.length] : undefined;
   return <div className="home-page">
     <section className="hero" data-testid="section-hero">
       <Photo src={images.hero} alt="Барбер работает над точной стрижкой в тёплом свете лампы" className="hero-photo" testId="img-hero" />
@@ -14,6 +35,11 @@ export default function Home() {
         <h1 className="display-font">Бритва<br /><span>и Ломбард</span></h1>
         <p className="hero-lede">Старое ремесло.<br />Точная рука. Ваш характер.</p>
         <div className="hero-actions"><Link to="/booking" className="button" data-testid="link-booking-hero">Выбрать время <ArrowUpRight size={17} /></Link><Link to="/services" className="text-link">Услуги и цены <ArrowRight size={16} /></Link></div>
+        <div className="today-slot-widget">
+          <span className="today-slot-icon"><Clock3 size={17} /></span>
+          <span><small>Ближайшее свободное окно сегодня</small><strong>{todayTime ? `${todayTime}${todayBarber ? ` · ${todayBarber.name}` : ''}` : 'Сегодня свободных окон нет'}</strong></span>
+          <Link to={todayTime && todayBarber ? `/booking?service=mens-haircut&barber=${todayBarber.slug}&date=${today}&time=${todayTime}` : '/booking'} aria-label="Открыть доступное время"><ArrowUpRight size={17} /></Link>
+        </div>
       </div>
       <div className="hero-side-note"><span>55°00' СЕВЕРНОЙ ШИРОТЫ</span><i /></div>
       <a className="scroll-cue" href="#manifesto" aria-label="Прокрутить к нашей философии"><ArrowDown size={16} /><span>ЛИСТАЙТЕ</span></a>
@@ -29,10 +55,10 @@ export default function Home() {
     <section className="services-section section-wrap">
       <SectionHeading eyebrow="Услуги и цены" title="Без лишнего." note="Время, в котором всё на своём месте." number="02" />
       <div className="services-grid">
-        {services.map((service, i) => <Link to="/services" className="service-card" key={service.name} data-testid={`card-service-${i}`}>
+        {highlightedServices.map((service, i) => <Link to="/services" className="service-card" key={service.id} data-testid={`card-service-${i}`}>
           <Photo src={service.image} alt={`${service.name} в барбершопе`} className="service-image" />
-          <div className="service-meta"><span>0{i + 1}</span><span>{service.duration}</span></div><h3 className="display-font">{service.name}</h3>
-          <p>{service.detail}</p><div className="service-price"><strong>{service.price}</strong><span>Подробнее <ArrowUpRight size={14} /></span></div>
+          <div className="service-meta"><span>0{i + 1}</span><span>{service.duration} мин</span></div><h3 className="display-font">{service.name}</h3>
+          <p>{service.detail}</p><div className="service-price"><strong>{(servicePrices[service.id] ?? service.price).toLocaleString('ru-RU')} ₽</strong><span>Подробнее <ArrowUpRight size={14} /></span></div>
         </Link>)}
       </div>
       <Link to="/services" className="underlined-link">Все услуги <ArrowRight size={16} /></Link>
@@ -46,8 +72,8 @@ export default function Home() {
 
     <section className="masters-section section-wrap">
       <SectionHeading eyebrow="Наши мастера" title="Личная манера." note="За каждым хорошим силуэтом — рука и взгляд." number="03" />
-      <div className="masters-grid">{barbers.map((barber, i) => <Link to={`/masters/${barber.slug}`} key={barber.slug} className="master-card" data-testid={`card-master-${barber.slug}`}>
-        <Photo src={barber.image} alt={`Портрет мастера ${barber.name}`} className="master-photo" testId={`img-master-${i}`} /><div className="master-card-info"><div><h3>{barber.name}</h3><p>{barber.role}</p></div><ArrowUpRight size={17} /></div><span className="master-style">{barber.style}</span>
+      <div className="masters-grid">{barberModels.map((barber, i) => <Link to={`/masters/${barber.slug}`} key={barber.slug} className="master-card" data-testid={`card-master-${barber.slug}`}>
+        <Photo src={barber.image} alt={`Портрет мастера ${barber.name}`} className="master-photo" testId={`img-master-${i}`} /><div className="master-card-info"><div><h3>{barber.name}</h3><p>{barber.role} · {barber.experience} лет</p></div><ArrowUpRight size={17} /></div><span className="master-style">{barber.specialty}</span>
       </Link>)}</div>
       <Link to="/masters" className="underlined-link">Вся команда <ArrowRight size={16} /></Link>
     </section>
@@ -65,12 +91,12 @@ export default function Home() {
     </section>
 
     <section className="reviews-section section-wrap">
-      <div className="reviews-heading"><span className="eyebrow">05 / Слово гостям</span><span className="review-score"><Star size={15} fill="currentColor" /> 4.9 <small>· по отзывам гостей</small></span></div>
-      <div className="reviews-title"><h2 className="display-font">Сказано<br />не нами.</h2><div className="review-list">{reviews.map((review, i) => <article className="review" key={review.name} data-testid={`review-card-${i}`}><div className="review-stars" aria-label="5 из 5 звёзд">★★★★★</div><blockquote>«{review.text}»</blockquote><div className="review-by"><strong>{review.name}</strong><time>{review.date}</time></div></article>)}</div></div>
+      <div className="reviews-heading"><span className="eyebrow">05 / Слово гостям</span><span className="review-score"><Star size={15} fill="currentColor" /> {homepageReviews.length ? (homepageReviews.reduce((sum, review) => sum + review.rating, 0) / homepageReviews.length).toFixed(1) : '—'} <small>· {homepageReviews.length} отзывов</small></span></div>
+      <div className="reviews-title"><h2 className="display-font">Сказано<br />не нами.</h2><div className="review-list" aria-live="polite">{activeReview ? <article className="review" key={activeReview.id} data-testid="review-card-current"><div className="review-stars" aria-label={`${activeReview.rating} из 5 звёзд`}>{'★'.repeat(activeReview.rating)}{'☆'.repeat(5 - activeReview.rating)}</div><blockquote>«{activeReview.text}»</blockquote><div className="review-by"><strong>{activeReview.name}</strong><time>{activeReview.date}</time></div></article> : <p>Отзывы пока скрыты или не добавлены.</p>}<div className="review-carousel-controls"><button className="icon-button" type="button" onClick={() => setReviewIndex((index) => (index - 1 + homepageReviews.length) % homepageReviews.length)} disabled={!homepageReviews.length} aria-label="Предыдущий отзыв"><ArrowLeft size={16} /></button><span>{homepageReviews.length ? `${String((reviewIndex % homepageReviews.length) + 1).padStart(2, '0')} / ${String(homepageReviews.length).padStart(2, '0')}` : '00 / 00'}</span><button className="icon-button" type="button" onClick={() => setReviewIndex((index) => (index + 1) % homepageReviews.length)} disabled={!homepageReviews.length} aria-label="Следующий отзыв"><ArrowRight size={16} /></button></div></div></div>
       <Link to="/reviews" className="underlined-link">Все отзывы <ArrowRight size={16} /></Link>
     </section>
 
-    <section className="offer-band"><div className="offer-number">06</div><div><p className="eyebrow">Первый визит</p><h2 className="display-font">Пора познакомиться.</h2><p>Новая встреча — минус 10% на первый визит. Просто скажите, что вы впервые.</p></div><Link to="/offers" className="button button-outline">Условия предложения <ArrowUpRight size={16} /></Link></section>
+    <section className="home-offers section-wrap"><SectionHeading eyebrow="Акции и абонементы" title="Пора познакомиться." note="Предложения для тех, кто ценит ритм и форму." number="06" /><div className="home-offer-grid">{offerModels.slice(0, 3).map((offer) => <article className="home-offer-card" key={offer.id}><span className="eyebrow">{offer.type}</span><h3>{offer.title}</h3><p>{offer.description}</p><strong>{offer.value}</strong></article>)}</div><Link to="/offers" className="underlined-link">Все предложения <ArrowRight size={16} /></Link><p className="local-note">Условия и цены демонстрационные.</p></section>
 
     <section className="contact-section section-wrap" id="contact">
       <div className="contact-copy"><span className="eyebrow">Омск · старый центр</span><h2 className="display-font">Зайдите<br /><em>на огонёк.</em></h2><p className="contact-disclaimer">{contact.notice}</p>
