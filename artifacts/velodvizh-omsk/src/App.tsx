@@ -5,8 +5,8 @@ import { PageSkeleton } from './components/PageSkeleton';
 
 const Home = lazy(() => import('./pages/Home'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-const Catalog = lazy(() => import('./pages/PlaceholderPage').then((module) => ({ default: () => <module.PlaceholderPage kind="catalog" /> })));
-const Product = lazy(() => import('./pages/PlaceholderPage').then((module) => ({ default: () => <module.PlaceholderPage kind="product" /> })));
+const Catalog = lazy(() => import('./pages/Catalog'));
+const Product = lazy(() => import('./pages/Product'));
 const Service = lazy(() => import('./pages/PlaceholderPage').then((module) => ({ default: () => <module.PlaceholderPage kind="service" /> })));
 const Booking = lazy(() => import('./pages/PlaceholderPage').then((module) => ({ default: () => <module.PlaceholderPage kind="booking" /> })));
 const Cart = lazy(() => import('./pages/PlaceholderPage').then((module) => ({ default: () => <module.PlaceholderPage kind="cart" /> })));
