@@ -5,7 +5,7 @@ import { useTheme } from '../context/ThemeContext';
 
 const links = [
   ['/services', 'Услуги'], ['/masters', 'Мастера'], ['/gallery', 'Работы'],
-  ['/reviews', 'Отзывы'], ['/contacts', 'Контакты'],
+  ['/offers', 'Предложения'], ['/reviews', 'Отзывы'], ['/contacts', 'Контакты'], ['/account', 'Гость'],
 ];
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
