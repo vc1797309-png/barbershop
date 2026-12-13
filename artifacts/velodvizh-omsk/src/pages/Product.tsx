@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, ChevronRight, PackageCheck, ShoppingBag, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronRight, PackageCheck, Star } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { Breadcrumbs } from '../components/catalog/Breadcrumbs';
 import { ProductCard } from '../components/catalog/ProductCard';
 import { products } from '../data/products';
 import '../styles/catalog.css';
+import { ProductActions } from '../components/catalog/ProductActions';
+import { Seo } from '../components/Seo';
 
 const rubles = new Intl.NumberFormat('ru-RU');
 const featured = new Set(['shimano-hg601', 'shimano-hg700', 'shimano-mt200', 'token-c45-wheel', 'maxxis-rekon', 'fsa-sl-k-frame']);
@@ -13,7 +15,7 @@ export default function Product() {
   const { id } = useParams();
   const product = products.find((item) => item.id === id);
   const [activeImage, setActiveImage] = useState(0);
-  if (!product) return <main className="product-page"><div className="page-wrap">
+  if (!product) return <main className="product-page"><Seo title={`Товар не найден — ВелоДвиж Омск`} description="Эта деталь отсутствует в каталоге. Посмотрите доступные велосипедные компоненты ВелоДвиж Омск."/><div className="page-wrap">
     <Breadcrumbs items={[{ label: 'Каталог', to: '/catalog' }, { label: 'Деталь не найдена' }]} />
     <section className="product-not-found"><div className="not-found-mark">ВД</div><p className="eyebrow">404 · Каталог</p><h1 className="display-heading">Такой детали<br />не нашлось.</h1><p>Возможно, ссылка устарела или товар был снят с витрины.</p><Link to="/catalog" className="button-primary"><ArrowLeft size={16} /> Вернуться в каталог</Link></section>
   </div></main>;
@@ -21,7 +23,9 @@ export default function Product() {
   const related = products.filter((item) => item.category === product.category && item.id !== product.id).slice(0, 3);
   const isFeatured = featured.has(product.id);
   const specs = { ...product.specs, 'Вес': product.weight, 'Материал': product.material };
+  const schema = { '@context':'https://schema.org', '@type':'Product', name:product.name, description:product.description, image:product.image, brand:{'@type':'Brand',name:product.brand}, offers:{'@type':'Offer',price:product.price,priceCurrency:'RUB',availability:product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock'}, aggregateRating:{'@type':'AggregateRating',ratingValue:product.rating,reviewCount:product.reviewCount} };
   return <main className="product-page">
+    <Seo title={`${product.name} — купить в Омске | ВелоДвиж`} description={`${product.shortDescription} ${product.brand}, рейтинг ${product.rating.toFixed(1)}. Характеристики и наличие в каталоге ВелоДвиж Омск.`} schema={schema}/>
     <div className="page-wrap">
       <Breadcrumbs items={[{ label: 'Каталог', to: '/catalog' }, { label: product.category, to: `/catalog?category=${encodeURIComponent(product.category)}` }, { label: product.name }]} />
       <div className="product-detail">
@@ -45,10 +49,7 @@ export default function Product() {
             <div>{product.oldPrice && <del>{rubles.format(product.oldPrice)} ₽</del>}<strong>{rubles.format(product.price)} <span>₽</span></strong></div>
             <span className={`detail-stock ${product.stock > 0 ? 'is-in-stock' : 'is-out-of-stock'}`}><i />{product.availability}</span>
           </div>
-          <div className="detail-actions">
-            <Link to="/cart" className="button-primary"><ShoppingBag size={17} /> В корзину <ArrowRight size={16} /></Link>
-            <span className="purchase-note">Переход в корзину — без сохранения покупки.</span>
-          </div>
+          <div className="detail-actions"><ProductActions product={product}/><span className="purchase-note">Демо-корзина сохраняется на этом устройстве; оплаты нет.</span></div>
           <div className="pickup-note"><PackageCheck size={18} /><span><strong>{product.isAvailableToday ? 'Можно забрать сегодня' : 'Самовывоз в Омске'}</strong><small>{product.stock > 0 ? `Остаток: ${product.stock} шт. · уточните наличие перед визитом` : 'Под заказ · наличие уточняйте в мастерской'}</small></span></div>
           <div className="compat-preview"><p>Совместимость</p><div>{product.compatibility.map((item) => <span key={item}><Check size={13} />{item}</span>)}</div></div>
         </section>

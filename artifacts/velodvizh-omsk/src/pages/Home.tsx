@@ -2,10 +2,12 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight, Wrench, ShieldCheck, Compass,
 import { Link } from 'react-router-dom';
 import heroImage from '../assets/hero-bike.jpg';
 import { benefits, categories } from '../data/site';
+import { Seo } from '../components/Seo';
 
 export default function Home() {
   return (
     <main>
+      <Seo title="ВелоДвиж Омск — компоненты и сервис велосипедов" description="Велосипедные компоненты, подбор деталей и внимательный сервис в Омске. Каталог, мастерская и запись на обслуживание."/>
       <section className="page-wrap pt-5 md:pt-8">
         <div className="relative min-h-[570px] overflow-hidden rounded-[24px] border border-white/5 bg-[#111418] sm:min-h-[620px]">
           <img src={heroImage} alt="Крупный план спортивного велосипеда в тёмной студии" className="absolute inset-0 h-full w-full object-cover object-[62%_center]" />
@@ -49,7 +51,7 @@ export default function Home() {
             </Link>
           ))}
         </div>
-        <p className="mt-5 text-xs text-[hsl(var(--muted-foreground))]">Разделы каталога показаны как будущая структура. Ассортимент появится позже.</p>
+        <p className="mt-5 text-xs text-[hsl(var(--muted-foreground))]">В каталоге доступны реальные позиции с характеристиками, совместимостью и наличием.</p>
       </section>
 
       <section className="page-wrap pt-24 sm:pt-32">

@@ -1,8 +1,10 @@
 import { ArrowLeft, Bike } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Seo } from '../components/Seo';
 
 export default function NotFound() {
   return <main className="page-wrap flex min-h-[68vh] items-center justify-center py-16">
+    <Seo title="Страница не найдена — ВелоДвиж Омск" description="Страница не найдена. Перейдите в каталог велосипедных компонентов или вернитесь на главную ВелоДвиж Омск."/>
     <div className="max-w-xl text-center">
       <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-[20px] bg-[#b4f83a] text-[#11140b]"><Bike size={31} /></span>
       <p className="eyebrow mt-8">Маршрут потерялся</p>

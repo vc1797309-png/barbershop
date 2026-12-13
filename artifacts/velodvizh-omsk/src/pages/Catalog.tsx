@@ -6,6 +6,7 @@ import { Breadcrumbs } from '../components/catalog/Breadcrumbs';
 import { ProductCard } from '../components/catalog/ProductCard';
 import { brands, categories, products } from '../data/products';
 import '../styles/catalog.css';
+import { Seo } from '../components/Seo';
 
 const priceFloor = 350;
 const priceCeiling = 30000;
@@ -121,7 +122,9 @@ export default function Catalog() {
     }
   }, [params]);
   const anyFilters = Array.from(params.keys()).some((key) => key !== 'sort');
+  const itemList = { '@context':'https://schema.org', '@type':'ItemList', name:'Каталог велосипедных компонентов ВелоДвиж Омск', numberOfItems:filteredProducts.length, itemListElement:filteredProducts.map((p,index)=>({'@type':'ListItem',position:index+1,name:p.name,url:`/product/${p.id}`})) };
   return <main className="catalog-page">
+    <Seo title="Каталог велосипедных компонентов — ВелоДвиж Омск" description="Подберите велосипедные компоненты по категории, бренду, совместимости и цене. Каталог ВелоДвиж в Омске." schema={itemList}/>
     <div className="page-wrap">
       <Breadcrumbs items={[{ label: 'Каталог' }]} />
       <header className="catalog-intro">

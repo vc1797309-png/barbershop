@@ -1,6 +1,7 @@
 import { ArrowUpRight, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Product } from '../../data/products';
+import { ProductActions } from './ProductActions';
 
 const rubles = new Intl.NumberFormat('ru-RU');
 
@@ -36,6 +37,7 @@ export function ProductCard({ product, query = '' }: { product: Product; query?:
         </div>
         <span className={`stock-dot ${product.stock > 0 ? 'is-in-stock' : 'is-out-of-stock'}`}><i />{product.stock > 0 ? 'В наличии' : 'Под заказ'}</span>
       </div>
+      <div className="mt-3"><ProductActions product={product} compact /></div>
     </div>
   </article>;
 }
