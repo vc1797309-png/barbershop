@@ -18,6 +18,8 @@ pnpm run typecheck
 pnpm run build
 ```
 
+Браузерный тест сценария записи запускается командой `pnpm run test:e2e`; для него нужен Chromium. Скрипт использует `/repl/tools/bin/chromium` или системный Chromium, другой путь задаётся через `CHROMIUM_BIN`.
+
 ## Основные разделы
 
 - Главная, услуги, мастера и страницы мастеров
