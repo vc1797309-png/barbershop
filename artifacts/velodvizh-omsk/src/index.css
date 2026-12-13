@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: dark;
+  --background: 220 13% 7%;
+  --foreground: 210 14% 92%;
+  --card: 220 12% 10%;
+  --card-foreground: 210 14% 92%;
+  --popover: 220 12% 10%;
+  --popover-foreground: 210 14% 92%;
+  --primary: 82 93% 60%;
+  --primary-foreground: 220 15% 8%;
+  --secondary: 220 10% 15%;
+  --secondary-foreground: 210 14% 92%;
+  --muted: 220 10% 15%;
+  --muted-foreground: 220 7% 62%;
+  --accent: 82 93% 60%;
+  --accent-foreground: 220 15% 8%;
+  --destructive: 0 64% 53%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 220 9% 20%;
+  --input: 220 9% 23%;
+  --ring: 82 93% 60%;
+  --radius: 1rem;
+  --font-sans: 'Inter', sans-serif;
+}
+
+.light {
+  color-scheme: light;
+  --background: 75 15% 96%;
+  --foreground: 220 14% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 14% 12%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 14% 12%;
+  --primary: 82 83% 43%;
+  --primary-foreground: 220 15% 8%;
+  --secondary: 76 11% 90%;
+  --secondary-foreground: 220 14% 12%;
+  --muted: 76 11% 90%;
+  --muted-foreground: 220 8% 42%;
+  --accent: 82 83% 43%;
+  --accent-foreground: 220 15% 8%;
+  --destructive: 0 64% 48%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 220 10% 82%;
+  --input: 220 10% 80%;
+  --ring: 82 83% 43%;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+::selection { background: #b4f83a; color: #0f1115; }
+
+.site-shell { min-height: 100dvh; overflow: hidden; }
+.page-wrap { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+.eyebrow { color: #b4f83a; font-size: 11px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+.display-heading { letter-spacing: -.065em; line-height: .98; font-weight: 700; }
+.surface {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.12);
+}
+.button-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  border-radius: 999px; background: #b4f83a; color: #11140b; font-weight: 700;
+  padding: 15px 22px; font-size: 13px; transition: transform .22s ease, background .22s ease;
+}
+.button-primary:hover { transform: translateY(-2px); background: #c5ff55; }
+.button-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  border-radius: 999px; border: 1px solid hsl(var(--border)); color: hsl(var(--foreground));
+  font-weight: 600; padding: 14px 21px; font-size: 13px;
+  transition: transform .22s ease, border-color .22s ease, background .22s ease;
+}
+.button-secondary:hover { transform: translateY(-2px); border-color: #b4f83a; background: rgba(180,248,58,.06); }
+.icon-button {
+  height: 42px; width: 42px; display: inline-flex; align-items: center; justify-content: center;
+  color: hsl(var(--foreground)); border: 1px solid hsl(var(--border)); border-radius: 50%;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.icon-button:hover { border-color: #b4f83a; background: rgba(180,248,58,.08); transform: translateY(-1px); }
+.image-overlay { background: linear-gradient(180deg, rgba(9,11,13,0) 20%, rgba(9,11,13,.82) 100%); }
+.skeleton {
+  background: linear-gradient(100deg, hsl(var(--card)) 20%, hsl(var(--secondary)) 38%, hsl(var(--card)) 56%);
+  background-size: 220% 100%; animation: shimmer 1.6s ease-in-out infinite;
+}
+@keyframes shimmer { to { background-position-x: -220%; } }
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.animate-enter { animation: enter .65s both; }
+.delay-1 { animation-delay: .08s; }
+.delay-2 { animation-delay: .16s; }
+.delay-3 { animation-delay: .24s; }
+
+@media (max-width: 767px) {
+  .page-wrap { width: min(100% - 32px, 600px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
