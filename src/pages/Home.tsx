@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Clock3, MapPin, Phone, Scissors, ShieldCheck, Star, WalletCards } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Clock3, Mail, MapPin, Phone, Scissors, ShieldCheck, Star, WalletCards } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { contact, gallery, images } from '../data/content';
+import { gallery, images } from '../data/content';
+import { siteSettings } from '../data/site-settings';
 import Photo from '../components/Photo';
 import SectionHeading from '../components/SectionHeading';
 import { assignAvailableBarber, availableBarbersForSlot, toDateKey } from '../data/availability';
@@ -10,25 +11,30 @@ import { useLocalData } from '../hooks/useLocalData';
 
 export default function Home() {
   const { bookings, reviews: localReviews, reviewVisibility, servicePrices, barberBlockedDates } = useLocalData();
+  const contact = siteSettings.contact;
   const [reviewIndex, setReviewIndex] = useState(0);
+  const [todaySlot, setTodaySlot] = useState<{ date: string; time?: string; barberSlug?: string; barberName?: string } | null>(null);
   const homepageReviews = useMemo(
     () => [...localReviews, ...seedReviews].filter((review) => reviewVisibility[review.id] !== false),
     [localReviews, reviewVisibility],
   );
-  const today = toDateKey(new Date());
-  const todayTime = bookingTimes.find((time) =>
-    availableBarbersForSlot(today, time, 60, 'any', bookings, undefined, barberBlockedDates).length > 0,
-  );
-  const todayBarber = todayTime
-    ? assignAvailableBarber(today, todayTime, 60, 'any', bookings, undefined, barberBlockedDates)
-    : undefined;
+  useEffect(() => {
+    const date = toDateKey(new Date());
+    const time = bookingTimes.find((slot) =>
+      availableBarbersForSlot(date, slot, 60, 'any', bookings, undefined, barberBlockedDates).length > 0,
+    );
+    const barber = time
+      ? assignAvailableBarber(date, time, 60, 'any', bookings, undefined, barberBlockedDates)
+      : undefined;
+    setTodaySlot({ date, time, barberSlug: barber?.slug, barberName: barber?.name });
+  }, [bookings, barberBlockedDates]);
   const highlightedServices = ['mens-haircut', 'haircut-beard', 'royal-shave', 'beard-trim']
     .map((id) => serviceModels.find((service) => service.id === id))
     .filter((service) => service !== undefined);
   const activeReview = homepageReviews.length ? homepageReviews[reviewIndex % homepageReviews.length] : undefined;
   return <div className="home-page">
     <section className="hero" data-testid="section-hero">
-      <Photo src={images.hero} alt="Барбер работает над точной стрижкой в тёплом свете лампы" className="hero-photo" testId="img-hero" />
+      <Photo src={images.hero} alt="Барбер работает над точной стрижкой в тёплом свете лампы" className="hero-photo" testId="img-hero" priority />
       <div className="hero-shade" />
       <div className="hero-content reveal">
         <p className="eyebrow hero-kicker"><span className="status-dot" /> Омск · с 2018 года</p>
@@ -37,8 +43,8 @@ export default function Home() {
         <div className="hero-actions"><Link to="/booking" className="button" data-testid="link-booking-hero">Выбрать время <ArrowUpRight size={17} /></Link><Link to="/services" className="text-link">Услуги и цены <ArrowRight size={16} /></Link></div>
         <div className="today-slot-widget">
           <span className="today-slot-icon"><Clock3 size={17} /></span>
-          <span><small>Ближайшее свободное окно сегодня</small><strong>{todayTime ? `${todayTime}${todayBarber ? ` · ${todayBarber.name}` : ''}` : 'Сегодня свободных окон нет'}</strong></span>
-          <Link to={todayTime && todayBarber ? `/booking?service=mens-haircut&barber=${todayBarber.slug}&date=${today}&time=${todayTime}` : '/booking'} aria-label="Открыть доступное время"><ArrowUpRight size={17} /></Link>
+          <span><small>Ближайшее свободное окно сегодня</small><strong>{!todaySlot ? 'Проверяем расписание…' : todaySlot.time ? `${todaySlot.time}${todaySlot.barberName ? ` · ${todaySlot.barberName}` : ''}` : 'Свободных окон нет'}</strong></span>
+          <Link to={todaySlot?.time && todaySlot.barberSlug ? `/booking?service=mens-haircut&barber=${todaySlot.barberSlug}&date=${todaySlot.date}&time=${todaySlot.time}` : '/booking'} aria-label="Открыть доступное время"><ArrowUpRight size={17} /></Link>
         </div>
       </div>
       <div className="hero-side-note"><span>55°00' СЕВЕРНОЙ ШИРОТЫ</span><i /></div>
@@ -100,8 +106,8 @@ export default function Home() {
 
     <section className="contact-section section-wrap" id="contact">
       <div className="contact-copy"><span className="eyebrow">Омск · старый центр</span><h2 className="display-font">Зайдите<br /><em>на огонёк.</em></h2><p className="contact-disclaimer">{contact.notice}</p>
-        <div className="contact-details"><span><MapPin size={17} />{contact.address}</span><span><Clock3 size={17} />{contact.hours}</span><a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}><Phone size={17} />{contact.phone}</a></div><Link to="/booking" className="button">Записаться <ArrowUpRight size={16} /></Link></div>
-      <div className="map-card"><div className="map-grid"><span className="map-road road-one" /><span className="map-road road-two" /><span className="map-road road-three" /><span className="map-block block-one" /><span className="map-block block-two" /><span className="map-block block-three" /><span className="map-pin"><MapPin size={22} fill="currentColor" /></span><span className="map-label">ЛЕНИНА</span><span className="map-label map-label-two">УЛИЦА МУЗЕЙНАЯ</span></div><div className="map-bottom"><div><strong>Бритва и Ломбард</strong><span>{contact.address} · Омск</span></div><a href="https://maps.google.com/?q=Lenina+18+Omsk" target="_blank" rel="noreferrer" data-testid="link-directions">Маршрут <ArrowUpRight size={15} /></a></div></div>
+        <div className="contact-details"><span><MapPin size={17} />{contact.address}</span><span><Clock3 size={17} />{contact.hours}</span><a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}><Phone size={17} />{contact.phone}</a>{contact.email && <a href={`mailto:${contact.email}`}><Mail size={17} />{contact.email}</a>}</div><Link to="/booking" className="button">Записаться <ArrowUpRight size={16} /></Link></div>
+      <div className="map-card"><div className="map-grid"><span className="map-road road-one" /><span className="map-road road-two" /><span className="map-road road-three" /><span className="map-block block-one" /><span className="map-block block-two" /><span className="map-block block-three" /><span className="map-pin"><MapPin size={22} fill="currentColor" /></span><span className="map-label">ЛЕНИНА</span><span className="map-label map-label-two">ЦЕНТР · ОМСК</span><span className="map-provider">2ГИС · ПРИМЕР</span></div><div className="map-bottom"><div><strong>Демонстрационная точка</strong><span>{contact.address} · адрес не связан с реальным барбершопом</span></div><a href={siteSettings.mapUrl} target="_blank" rel="noreferrer" data-testid="link-directions">Открыть в 2ГИС <ArrowUpRight size={15} /></a></div></div>
     </section>
     <div className="home-bottom"><span>БРИТВА И ЛОМБАРД</span><span>Точная рука. Долгая память.</span><Link to="/account">Личный кабинет <ArrowRight size={14} /></Link></div>
   </div>;
